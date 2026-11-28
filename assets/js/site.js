@@ -68,14 +68,14 @@
     if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(closeModal);
   });
 
-  /* Grand Opening pop-up (home page), once per visit */
+  /* Home page pop-up, once per visit */
   var promo = document.getElementById("promo");
   if (promo) {
     var seen = false;
-    try { seen = sessionStorage.getItem("memoires-promo") === "1"; } catch (e) {}
+    try { seen = sessionStorage.getItem("memoires-promo-1128") === "1"; } catch (e) {}
     if (!seen) {
       setTimeout(function () { openModal(promo); }, 1200);
-      try { sessionStorage.setItem("memoires-promo", "1"); } catch (e) {}
+      try { sessionStorage.setItem("memoires-promo-1128", "1"); } catch (e) {}
     }
   }
   document.querySelectorAll("[data-open-promo]").forEach(function (b) {

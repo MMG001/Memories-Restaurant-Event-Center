@@ -525,18 +525,34 @@ def home():
 </section>
 
 {cta()}"""
-    pop = ""
-    for g in GO:
-        det = " · ".join(x for x in (g["sub"], g["time"]) if x)
-        pop += f'<li><div class="d">{g["dow"]}<b>Nov {g["day"]}</b></div><div><strong>{amp(g["title"])}</strong><span>{det}</span></div></li>'
+    def pop_rows(rows):
+        out = ""
+        for dow, date, title, det in rows:
+            d = f'{dow}<b>{date}</b>' if date else f'<b>{dow}</b>'
+            out += f'<li><div class="d">{d}</div><div><strong>{title}</strong><span>{det}</span></div></li>'
+        return out
+    pop_hours = pop_rows([
+        ("Wed", "11/25", "Closes at 6PM", "Wednesday"),
+        ("Thu", "11/27", "Thanksgiving", "Closed"),
+        ("Fri", "", "Black Friday Event", "8PM – 1AM"),
+    ])
+    pop_events = pop_rows([
+        ("Wed", "12/2", "Live and Local", "Featuring Jus Dream · 8PM – 12AM"),
+        ("Thu", "12/3", "Jeopardy Karaoke", "8PM – 12AM"),
+        ("Fri", "12/4", "Finally Fridays", "Men in Black theme · 8PM – 1AM"),
+        ("Sat", "", "Brunch Vibez", "All white event · 11AM – 6PM"),
+        ("Sun", "", "NFL / Soulfull Sunday Buffet", "Sunday"),
+    ])
     promo = f"""<div class="modal" id="promo" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="promo-t">
   <div class="modal-box">
     <button class="modal-x" type="button" aria-label="Close">×</button>
     <img class="pop-logo" src="{A('assets/img/logo-light.webp')}" alt="" width="1000" height="387">
-    <p class="modal-h" id="promo-t">Grand Opening</p>
-    <p class="sub-t">November 10 – 15</p>
-    <ul class="pop-list">{pop}</ul>
-    <div class="btn-row center-row"><a class="btn" href="{TEL}">Call {PHONE}</a><a class="btn ghost" href="/events/grand-opening/">See the Lineup</a></div>
+    <p class="modal-h" id="promo-t">This Week</p>
+    <p class="sub-t">Holiday Hours</p>
+    <ul class="pop-list">{pop_hours}</ul>
+    <p class="sub-t">Events</p>
+    <ul class="pop-list">{pop_events}</ul>
+    <div class="btn-row center-row"><a class="btn" href="{TEL}">Call {PHONE}</a><a class="btn ghost" href="/events/">See Events</a></div>
   </div>
 </div>"""
     page("/", title="Soul Food Restaurant, North Minneapolis | Memoire's",
