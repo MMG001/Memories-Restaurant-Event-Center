@@ -2,9 +2,7 @@
 (function () {
   "use strict";
 
-  /* Where form inquiries go. Set this to the restaurant's inbox
-     (e.g. "events@yourdomain.com") and every form will open the
-     visitor's email app pre-filled and addressed to it. */
+  /* Fallback address if the form service can't be reached. */
   var INQUIRY_EMAIL = "jspromo.memoires@gmail.com";
   var PHONE = "612.223.3679";
 
@@ -95,40 +93,58 @@
     });
   });
 
-  /* Forms */
+  /* Forms: sent through /api/inquiry (Resend). If that fails, fall back to the visitor's email app. */
   document.querySelectorAll("form[data-inquiry]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (form.querySelector(".hp input") && form.querySelector(".hp input").value) return;
       if (!form.reportValidity()) return;
 
       var subject = form.getAttribute("data-inquiry");
-      var lines = [];
-      var data = new FormData(form);
       var grouped = {};
-      data.forEach(function (v, k) {
+      new FormData(form).forEach(function (v, k) {
         if (k === "website") return;
+        v = String(v).trim();
+        if (!v) return;
         if (grouped[k]) grouped[k] += ", " + v; else grouped[k] = v;
       });
-      Object.keys(grouped).forEach(function (k) {
-        if (String(grouped[k]).trim()) lines.push(k + ": " + grouped[k]);
-      });
-      var text = lines.join("\n");
+      var hp = form.querySelector(".hp input");
       var msg = form.querySelector(".form-msg");
-
-      if (INQUIRY_EMAIL) {
+      var btn = form.querySelector("button[type=submit]");
+      var label = btn ? btn.textContent : "";
+      function show(html, ok) {
+        if (!msg) return;
+        msg.innerHTML = html;
+        msg.classList.add("show");
+        msg.classList.toggle("ok", !!ok);
+        msg.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      function done() { if (btn) { btn.disabled = false; btn.textContent = label; } }
+      function fallback() {
+        done();
+        var text = Object.keys(grouped).map(function (k) { return k + ": " + grouped[k]; }).join("\n");
         window.location.href = "mailto:" + INQUIRY_EMAIL +
           "?subject=" + encodeURIComponent(subject + " — " + (grouped["Name"] || "Website")) +
           "&body=" + encodeURIComponent(text);
-        if (msg) {
-          msg.innerHTML = "<strong>Almost done.</strong> Your email app should open with your request filled in — just press send. Prefer to talk? Call <a href=\"tel:6122233679\">" + PHONE + "</a>.";
-          msg.classList.add("show");
-        }
-      } else if (msg) {
-        msg.innerHTML = "<strong>Thank you, " + escapeHtml(grouped["Name"] || "friend") + ".</strong> To lock in your date, please call us at <a href=\"tel:6122233679\">" + PHONE + "</a> and mention your request below.<pre style=\"white-space:pre-wrap;margin:12px 0 0;font-family:inherit;color:#bbb;font-size:.9rem\">" + escapeHtml(text) + "</pre>";
-        msg.classList.add("show");
+        show("<strong>Almost done.</strong> We couldn’t send that automatically, so your email app should open with your request filled in. Just press send. Prefer to talk? Call <a href=\"tel:6122233679\">" + PHONE + "</a>.");
       }
-      if (msg) msg.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+      fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ form: form.getAttribute("data-form"), fields: grouped, website: hp ? hp.value : "" })
+      }).then(function (r) {
+        if (r.status === 422) {
+          done();
+          show("<strong>Please check the form.</strong> A required field is missing or the email address doesn’t look right.");
+          return;
+        }
+        if (!r.ok) throw new Error("send failed");
+        done();
+        form.reset();
+        form.classList.add("sent");
+        show("<strong>Thank you, " + escapeHtml(grouped["Name"] || "friend") + ".</strong> Your message is on its way and we’ll reply soon. Need us sooner? Call <a href=\"tel:6122233679\">" + PHONE + "</a>.", true);
+      }).catch(fallback);
     });
   });
 
