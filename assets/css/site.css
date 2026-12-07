@@ -492,3 +492,4 @@ figure.dish figcaption{padding-top:26px}
 .dishes3 .frame img{aspect-ratio:1/1}
 @media (max-width:860px){.dishes3{grid-template-columns:1fr;gap:40px}.dishes3 .frame img{aspect-ratio:4/3}}
 .modal-box .pop-logo{width:210px;height:auto;margin:0 auto 12px;display:block}
+.go-date.dow b{font-size:1.45rem;letter-spacing:.04em;margin:0}

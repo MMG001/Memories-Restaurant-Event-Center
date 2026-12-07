@@ -420,6 +420,16 @@ def go_rows(with_ids=False):
     return out
 
 
+def weekly_rows():
+    out = ""
+    for g in D["weekly_events"]:
+        sub = f'<p>{g["sub"]}</p>' if g["sub"] else ""
+        tm = f'<span class="time">{g["time"]}</span>' if g["time"] else ""
+        out += (f'<li><div class="go-date dow"><b>{g["dow"]}</b></div>'
+                f'<div><h3>{amp(g["title"])}</h3>{sub}{tm}</div></li>')
+    return out
+
+
 # ================================================================ PAGES
 def home():
     cards = "".join([
@@ -451,15 +461,15 @@ def home():
   </div>
 </section>
 
-<section class="go alt" id="grand-opening">
+<section class="go alt" id="weekly-events">
   <div class="wrap">
     <div class="center reveal head-gap">
-      <p class="eyebrow">You’re Invited · Nov 10 – 15</p>
-      <h2>Grand Opening Week</h2>
-      <p class="lead center-lead">Six days to celebrate: tacos and tequila, live music, karaoke, a 90’s party, the return of <a href="/events/brunch-vibez/">Brunch Vibez</a> and the big game. <a href="/events/grand-opening/">See the full Grand Opening schedule</a>.</p>
+      <p class="eyebrow">Every Week at {amp(SHORT)}</p>
+      <h2>Weekly Events</h2>
+      <p class="lead center-lead">Something every week: tacos and tequila, live music, karaoke, Friday night parties, <a href="/events/brunch-vibez/">Brunch Vibez</a> and Sunday football with the <a href="/events/soulfull-sunday/">soul food buffet</a>. <a href="/events/">See all weekly events</a>.</p>
     </div>
     <div class="reveal">
-      <ul class="go-list two">{go_rows()}</ul>
+      <ul class="go-list two">{weekly_rows()}</ul>
       <div class="happy wide-happy"><h3>Happy Hour</h3><p>{amp(D['happy_hour'])}</p></div>
     </div>
   </div>
