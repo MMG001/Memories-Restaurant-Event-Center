@@ -569,7 +569,7 @@ def home():
          desc="Memoire's is a soul food restaurant and event center at 2201 N 44th Ave in North Minneapolis, with lunch, dinner, brunch and a Sunday buffet. Call to reserve.",
          h1="Soul Food Restaurant &amp; Event Center in North Minneapolis", body=body, hero_html=hero,
          og="og-memoires-exterior-storefront-n-44th-ave.jpg", og_alt="Memoire’s storefront in North Minneapolis",
-         og_type="business.business", end_html=promo)
+         og_type="business.business")  # pop-up off: pass end_html=promo to bring it back
 
 
 def about():
