@@ -57,12 +57,15 @@ def img(name, alt, cls="", lazy=True, sizes="(max-width: 860px) 100vw, 50vw", w=
 
 
 # ---------------------------------------------------------------- navigation (client-specified)
+# Taco Tuesday is paused (closed Tuesdays until Spring). Set "taco_tuesday_live": true in data/site.json to bring
+# back the page, nav/footer links, cards and sitemap entry; the redirect to /events/ is dropped automatically.
+TACO = D.get("taco_tuesday_live", True)
 NAV = [
     ("Home", "/", [("Grand Opening", "/events/grand-opening/")]),
     ("About", "/about/", []),
     ("Menu", "/menu/", [("Lunch", "/menu/lunch/"), ("Dinner", "/menu/dinner/")]),
-    ("Events", "/events/", [("Brunch Vibez", "/events/brunch-vibez/"), ("Taco Tuesday", "/events/taco-tuesday/"),
-                            ("Soulfull Sundays", "/events/soulfull-sunday/")]),
+    ("Events", "/events/", [("Brunch Vibez", "/events/brunch-vibez/")] + ([("Taco Tuesday", "/events/taco-tuesday/")] if TACO else []) +
+                           [("Soulfull Sundays", "/events/soulfull-sunday/")]),
     ("Gallery", "/gallery/", []),
     ("Event Center", "/event-center/", [("Rental", "/event-center/rental/")]),
     ("Contact", "/contact/", [("FAQ", "/faq/")]),
@@ -278,7 +281,7 @@ def footer():
         <li><a href="/menu/dinner/">Dinner Menu</a></li>
         <li><a href="/events/">Weekly Events</a></li>
         <li><a href="/events/brunch-vibez/">Brunch Vibez</a></li>
-        <li><a href="/events/taco-tuesday/">Taco Tuesday</a></li>
+{'        <li><a href="/events/taco-tuesday/">Taco Tuesday</a></li>' if TACO else ''}
         <li><a href="/events/soulfull-sunday/">Soulfull Sunday Buffet</a></li>
         <li><a href="/events/grand-opening/">Grand Opening</a></li>
       </ul>
@@ -392,10 +395,10 @@ FAQ = [
     ("When are lunch and dinner served?",
      'The <a href="/menu/lunch/">Lunch Special</a> runs Wednesday – Friday, 11AM – 3PM. <a href="/menu/dinner/">Dinner</a> is served Wednesday – Friday, 3:30PM – 8PM.'),
     ("What happens each week?",
-     'We’re closed on Tuesdays until Spring, when <a href="/events/taco-tuesday/">Taco Tuesday</a> returns. The lunch special runs midweek, <a href="/events/brunch-vibez/">Brunch Vibez</a> is every Saturday 11AM – 6PM and the <a href="/events/soulfull-sunday/">Soulfull Sunday buffet</a> is every Sunday.'),
+     'We’re closed on Tuesdays until Spring. The lunch special runs midweek, <a href="/events/brunch-vibez/">Brunch Vibez</a> is every Saturday 11AM – 6PM and the <a href="/events/soulfull-sunday/">Soulfull Sunday buffet</a> is every Sunday.'),
     ("When is happy hour?", f"Happy hour is {D['happy_hour'].replace('&', 'and')}."),
     ("Do you have vegan options?",
-     'Yes. <a href="/menu/dinner/">Dinner</a> has Meatless Memories and the Dirty Cabbage Skillet, <a href="/menu/lunch/">lunch</a> has a $16 vegan option, and <a href="/events/taco-tuesday/">Taco Tuesday</a> has Veggie Birria.'),
+     'Yes. <a href="/menu/dinner/">Dinner</a> has Meatless Memories and the Dirty Cabbage Skillet, and <a href="/menu/lunch/">lunch</a> has a $16 vegan option.'),
     ("What does the Sunday buffet include?",
      f'The <a href="/events/soulfull-sunday/">Soulfull Sunday</a> soul food buffet is ${M["sunday"]["price"]} and includes a drink and going through the buffet 3 times.'),
     ("Can I host a private event at Memoire’s?",
@@ -433,7 +436,7 @@ def weekly_rows():
 # ================================================================ PAGES
 def home():
     cards = "".join([
-        card("Taco Tuesday", "Tuesdays", "Back in Spring", "Beef birria tacos, quesadillas, egg rolls and birria pizza, all with consomé &amp; limes.", "From $14", "shrimp-tacos-egg-roll", "Shrimp tacos with an egg roll and lime", "/events/taco-tuesday/"),
+        *([card("Taco Tuesday", "Tuesdays", "Back in Spring", "Beef birria tacos, quesadillas, egg rolls and birria pizza, all with consomé &amp; limes.", "From $14", "shrimp-tacos-egg-roll", "Shrimp tacos with an egg roll and lime", "/events/taco-tuesday/")] if TACO else []),
         card("Lunch Special", "Wed – Fri", "11AM – 3PM", "Choose a meat and sides: catfish, wings, blackened chicken or blackened salmon.", money(M["lunch"]["price"]), "fried-wings-greens-red-beans-rice", "Fried chicken wings with greens and red beans and rice", "/menu/lunch/"),
         card("Dinner Menu", "Wed – Fri", "3:30PM – 8PM", "NY strip steaks, Cajun salmon medley, soul food plates and vegan dishes.", "From $18", "steak-eggs-texas-toast", "Grilled steak with eggs and Texas toast", "/menu/dinner/"),
         card("Brunch Vibez", "Saturdays", "11AM – 6PM", "Chicken &amp; waffles, shrimp &amp; grits, steak &amp; eggs and the Boss Brunch.", "From $22", "catfish-grits-texas-toast", "Fried catfish over grits with Texas toast, cheese and green onions", "/events/brunch-vibez/"),
@@ -483,7 +486,7 @@ def home():
     </div>
     <div class="features media reveal">
       <div class="feature"><div class="fimg">{img("fried-catfish-shrimp-mac-greens-yams", "Fried catfish and shrimp with mac and cheese, greens and yams", sizes="(max-width: 860px) 100vw, 33vw", w=850, h=550)}</div><div class="ico">{ICON['food']}</div><h3><a href="/menu/">The Restaurant</a></h3><p>Soul food plates, NY strip steaks and Cajun salmon. The <a href="/menu/lunch/">$17.99 lunch special</a> and <a href="/menu/dinner/">dinner</a> run Wednesday – Friday.</p></div>
-      <div class="feature"><div class="fimg">{img("buffet-line-chicken-waffles", "Buffet line with fried chicken and waffles", sizes="(max-width: 860px) 100vw, 33vw", w=850, h=550)}</div><div class="ico">{ICON['music']}</div><h3><a href="/events/">Weekly Events</a></h3><p><a href="/events/taco-tuesday/">Birria on Tuesdays</a>, <a href="/events/brunch-vibez/">brunch on Saturdays</a> and a <a href="/events/soulfull-sunday/">soul food buffet on Sundays</a>.</p></div>
+      <div class="feature"><div class="fimg">{img("buffet-line-chicken-waffles", "Buffet line with fried chicken and waffles", sizes="(max-width: 860px) 100vw, 33vw", w=850, h=550)}</div><div class="ico">{ICON['music']}</div><h3><a href="/events/">Weekly Events</a></h3><p><a href="/events/brunch-vibez/">Brunch on Saturdays</a> and a <a href="/events/soulfull-sunday/">soul food buffet on Sundays</a>.</p></div>
       <div class="feature"><div class="fimg">{img("event-candlelit-table", "Candlelit event table with glassware", sizes="(max-width: 860px) 100vw, 33vw", w=850, h=550)}</div><div class="ico">{ICON['room']}</div><h3><a href="/event-center/">The Event Center</a></h3><p>Private parties of every kind, with food from our kitchen and a DJ. <a href="/event-center/rental/">Request your date</a>.</p></div>
     </div>
   </div>
@@ -580,7 +583,7 @@ def about():
       <p class="lead"><strong>{amp(NAME)}</strong> is a North Minneapolis soul food restaurant and event center for diners who want a relaxed meal or a night to celebrate.</p>
       <h2>Made for Memories</h2>
       <p>Our kitchen serves <a href="/guides/what-is-soul-food/">soul food</a> classics and hand-cut steaks: fried catfish, smothered chicken, mac &amp; cheese, greens and yams, alongside the Memoire’s Cut and Boss Cut NY strips on the <a href="/menu/dinner/">dinner menu</a>.</p>
-      <p>Every week brings something to look forward to: <a href="/events/taco-tuesday/">Taco Tuesday</a>, a <a href="/menu/lunch/">weekday lunch special</a>, <a href="/events/brunch-vibez/">Brunch Vibez</a> on Saturdays and our <a href="/events/soulfull-sunday/">Soulfull Sunday buffet</a>.</p>
+      <p>Every week brings something to look forward to: a <a href="/menu/lunch/">weekday lunch special</a>, <a href="/events/brunch-vibez/">Brunch Vibez</a> on Saturdays and our <a href="/events/soulfull-sunday/">Soulfull Sunday buffet</a>.</p>
       <p>Beyond the dining room, our <a href="/event-center/">event center</a> hosts every type of occasion, with food and a DJ provided by our team.</p>
     </div>
     <div class="frame reveal">{img("memoires-exterior-arched-entrance", "Memoire’s white brick building with arched entrance")}</div>
@@ -591,7 +594,7 @@ def about():
     <h2 class="center head-gap">The {amp(SHORT)} Experience</h2>
     <div class="features reveal">
       <div class="feature"><div class="ico">{ICON['food']}</div><h3>Soulful Cooking</h3><p>Southern comfort, steaks and salmon, plus vegan dishes so everyone has a seat at the table.</p></div>
-      <div class="feature"><div class="ico">{ICON['music']}</div><h3>Weekly Vibes</h3><p>Birria Tuesdays, Saturday brunch, the Sunday buffet and happy hour Wednesday through Friday.</p></div>
+      <div class="feature"><div class="ico">{ICON['music']}</div><h3>Weekly Vibes</h3><p>Saturday brunch, the Sunday buffet and happy hour Wednesday through Friday.</p></div>
       <div class="feature"><div class="ico">{ICON['room']}</div><h3>Event Center</h3><p>A warm, modern room for private parties and gatherings of every kind.</p></div>
       <div class="feature"><div class="ico">{ICON['star']}</div><h3>Hospitality</h3><p>An elegant room, a friendly team and a night out that feels like home.</p></div>
     </div>
@@ -621,19 +624,19 @@ def menu_hub():
         card("Lunch Special", "Wed – Fri", "11AM – 3PM", "Pick a meat and sides for a $17.99 plate, or the $16 vegan option.", money(M["lunch"]["price"]), "fried-wings-greens-red-beans-rice", "Fried chicken wings with greens and red beans and rice", "/menu/lunch/"),
         card("Dinner Menu", "Wed – Fri", "3:30PM – 8PM", "NY strip steaks, Salmon Medley, The Memoire’s plate and vegan skillets.", "From $18", "grilled-ny-strip-steak", "Grilled NY strip steak", "/menu/dinner/"),
         card("Brunch Vibez", "Saturdays", "11AM – 6PM", "Chicken &amp; waffles, grits, steak &amp; eggs and a kids meal.", "From $12", "steak-eggs-texas-toast", "Steak and eggs with Texas toast", "/events/brunch-vibez/"),
-        card("Taco Tuesday", "Tuesdays", "Back in Spring", "Beef birria tacos, quesadillas, egg rolls and birria pizza.", "From $14", "shrimp-tacos-egg-roll", "Shrimp tacos with an egg roll and lime", "/events/taco-tuesday/"),
+        *([card("Taco Tuesday", "Tuesdays", "Back in Spring", "Beef birria tacos, quesadillas, egg rolls and birria pizza.", "From $14", "shrimp-tacos-egg-roll", "Shrimp tacos with an egg roll and lime", "/events/taco-tuesday/")] if TACO else []),
         card("Soulfull Sunday", "Sundays", "Buffet", "Soul food buffet with a drink and 3 trips through the line.", "$" + M["sunday"]["price"], "soul-food-plate-greens-mashed-potatoes", "Soul food plate", "/events/soulfull-sunday/"),
     ])
     body = f"""
 <section>
   <div class="wrap">
-    <p class="lead center-lead reveal">The {amp(SHORT)} menu covers a midweek <a href="/menu/lunch/">lunch special</a>, a <a href="/menu/dinner/">steak and soul food dinner</a>, and weekly specials: <a href="/events/brunch-vibez/">Saturday brunch</a>, <a href="/events/taco-tuesday/">birria on Tuesdays</a> and a <a href="/events/soulfull-sunday/">Sunday buffet</a>. Choose a menu below.</p>
+    <p class="lead center-lead reveal">The {amp(SHORT)} menu covers a midweek <a href="/menu/lunch/">lunch special</a>, a <a href="/menu/dinner/">steak and soul food dinner</a>, and weekly specials: <a href="/events/brunch-vibez/">Saturday brunch</a> and a <a href="/events/soulfull-sunday/">Sunday buffet</a>. Choose a menu below.</p>
     <h2 class="sm-h">Choose a Menu</h2>
     <div class="cards five">{cards}</div>
     {kw_table([
         ("Soul food", "https://en.wikipedia.org/wiki/Soul_food", "Southern African American home cooking", "Catfish, greens, yams, mac &amp; cheese"),
         ("NY strip", "https://en.wikipedia.org/wiki/Strip_steak", "A tender cut from the short loin", "Memoire’s Cut (10oz), Boss Cut (12oz)"),
-        ("Birria", "https://en.wikipedia.org/wiki/Birria", "Mexican braised meat served with its broth", "Taco Tuesday, with consomé &amp; limes"),
+        ("Birria", "https://en.wikipedia.org/wiki/Birria", "Mexican braised meat served with its broth", "Returning in Spring, with consomé &amp; limes"),
         ("Texas toast", "https://en.wikipedia.org/wiki/Texas_toast", "Thick-sliced toasted bread", "With steaks, stroganoff and brunch plates"),
     ], "Menu terms")}
     {reviewed()}
@@ -644,7 +647,7 @@ def menu_hub():
               "hasMenuSection": [{"@type": "MenuSection", "name": "Lunch", "url": SITE + "/menu/lunch/"},
                                  {"@type": "MenuSection", "name": "Dinner", "url": SITE + "/menu/dinner/"}]}]
     page("/menu/", title="Menu: Soul Food Lunch & Dinner, Minneapolis | Memoire's",
-         desc="See the Memoire's menu in North Minneapolis: a $17.99 lunch special, steak and soul food dinner, Saturday brunch, Taco Tuesday birria and a Sunday buffet.",
+         desc="See the Memoire's menu in North Minneapolis: a $17.99 lunch special, steak and soul food dinner, Saturday Brunch Vibez and a Sunday soul food buffet.",
          h1="Menu at Memoire’s Soul Food Restaurant in Minneapolis", crumbs=[("Home", "/"), ("Menu", "/menu/")],
          ptype="CollectionPage", body=body, banner_img="steak-fillet-plate", og="og-steak-fillet-plate.jpg",
          og_alt="Steak fillet plate", extra_nodes=nodes,
@@ -687,7 +690,7 @@ def lunch():
     {reviewed()}
   </div>
 </section>
-{related([("Dinner Menu", "/menu/dinner/", "Wed – Fri, 3:30PM – 8PM"), ("Taco Tuesday", "/events/taco-tuesday/", "Taco flight 11AM – 3PM"), ("What Is Soul Food?", "/guides/what-is-soul-food/", "Guide")])}
+{related([("Dinner Menu", "/menu/dinner/", "Wed – Fri, 3:30PM – 8PM"), ("Brunch Vibez", "/events/brunch-vibez/", "Saturdays, 11AM – 6PM"), ("What Is Soul Food?", "/guides/what-is-soul-food/", "Guide")])}
 {cta("fried-wings-greens-red-beans-rice")}"""
     nodes = [{"@type": "Menu", "@id": SITE + "/menu/lunch/#menu", "name": "Lunch Special", "url": SITE + "/menu/lunch/",
               "hasMenuSection": [
@@ -744,20 +747,20 @@ def dinner():
 def events_hub():
     cards = "".join([
         card("Brunch Vibez", "Saturdays", "11AM – 6PM", "Chicken &amp; waffles, grits and steak &amp; eggs. Reservations required.", "From $12", "steak-eggs-texas-toast", "Steak and eggs with Texas toast", "/events/brunch-vibez/"),
-        card("Taco Tuesday", "Tuesdays", "Back in Spring", "Beef birria tacos, quesadillas, egg rolls and pizza with consomé.", "From $14", "shrimp-tacos-egg-roll", "Shrimp tacos with an egg roll and lime", "/events/taco-tuesday/"),
+        *([card("Taco Tuesday", "Tuesdays", "Back in Spring", "Beef birria tacos, quesadillas, egg rolls and pizza with consomé.", "From $14", "shrimp-tacos-egg-roll", "Shrimp tacos with an egg roll and lime", "/events/taco-tuesday/")] if TACO else []),
         card("Soulfull Sunday", "Sundays", "Buffet", "A soul food buffet with a drink and 3 trips through the line.", "$" + M["sunday"]["price"], "soul-food-plate-greens-mashed-potatoes", "Soul food buffet plate", "/events/soulfull-sunday/"),
         card("Grand Opening", "Nov 10 – 15", "Six days", "Tacos &amp; tequila, live music, karaoke, a 90’s party and the big game.", "", "memoires-bar-open-kitchen", "Memoire’s bar", "/events/grand-opening/"),
     ])
     body = f"""
 <section>
   <div class="wrap">
-    <p class="lead center-lead reveal">Weekly events at {amp(SHORT)} in North Minneapolis give regulars a reason to come back: <a href="/events/taco-tuesday/">birria on Tuesdays</a>, <a href="/events/brunch-vibez/">brunch on Saturdays</a> and a <a href="/events/soulfull-sunday/">soul food buffet on Sundays</a>. Midweek, the <a href="/menu/lunch/">lunch special</a> and <a href="/menu/dinner/">dinner</a> keep the kitchen busy.</p>
+    <p class="lead center-lead reveal">Weekly events at {amp(SHORT)} in North Minneapolis give regulars a reason to come back: <a href="/events/brunch-vibez/">brunch on Saturdays</a> and a <a href="/events/soulfull-sunday/">soul food buffet on Sundays</a>. Midweek, the <a href="/menu/lunch/">lunch special</a> and <a href="/menu/dinner/">dinner</a> keep the kitchen busy.</p>
     <h2 class="sm-h">Every Week &amp; Coming Up</h2>
     <div class="cards four">{cards}</div>
     <div class="happy reveal"><h2 class="h3">Happy Hour</h2><p>{amp(D['happy_hour'])}</p></div>
     {kw_table([
         ("Brunch", "https://en.wikipedia.org/wiki/Brunch", "Late-morning meal combining breakfast and lunch", "Brunch Vibez, Saturdays"),
-        ("Birria", "https://en.wikipedia.org/wiki/Birria", "Braised meat from Jalisco, Mexico", "Taco Tuesday"),
+        ("Birria", "https://en.wikipedia.org/wiki/Birria", "Braised meat from Jalisco, Mexico", "Returning in Spring"),
         ("Buffet", "https://en.wikipedia.org/wiki/Buffet", "Self-serve spread of dishes", "Soulfull Sunday"),
         ("Happy hour", "https://en.wikipedia.org/wiki/Happy_hour", "Discounted drink hours", "Wed – Fri"),
     ], "Event terms")}
@@ -767,7 +770,7 @@ def events_hub():
 {related([("Event Center", "/event-center/", "Host a private party"), ("Menu", "/menu/", "Lunch &amp; dinner"), ("FAQ", "/faq/", "Reservations &amp; hours")], "Also at Memoire’s")}
 {cta("chicken-and-waffles")}"""
     page("/events/", title="Weekly Events & Specials, Minneapolis | Memoire's",
-         desc="Weekly events at Memoire's in North Minneapolis: Taco Tuesday birria, Brunch Vibez every Saturday, a Soulfull Sunday soul food buffet and weekday happy hour.",
+         desc="Weekly events at Memoire's in North Minneapolis: live music, karaoke, Brunch Vibez every Saturday, a Soulfull Sunday soul food buffet and weekday happy hour.",
          h1="Weekly Events &amp; Specials in North Minneapolis", crumbs=[("Home", "/"), ("Events", "/events/")],
          ptype="CollectionPage", body=body, banner_img="chicken-and-waffles", og="og-chicken-and-waffles.jpg",
          og_alt="Chicken and waffles", lead="Brunch on Saturday, buffet on Sunday. Closed Tuesdays until Spring.")
@@ -806,7 +809,7 @@ def brunch():
     {reviewed()}
   </div>
 </section>
-{related([("Soulfull Sunday", "/events/soulfull-sunday/", "Sunday buffet"), ("Taco Tuesday", "/events/taco-tuesday/", "Birria all day"), ("Dinner Menu", "/menu/dinner/", "Wed – Fri")])}
+{related([("Soulfull Sunday", "/events/soulfull-sunday/", "Sunday buffet"), ("Lunch Special", "/menu/lunch/", "Wed – Fri"), ("Dinner Menu", "/menu/dinner/", "Wed – Fri")])}
 {cta("chicken-and-waffles")}"""
     nodes = [weekly_event("Brunch Vibez", SITE + "/events/brunch-vibez/", "Saturday", "11:00", "18:00",
                           "Saturday brunch at Memoire's, powered by JS Promotions. Reservations required.",
@@ -913,7 +916,7 @@ def grand_opening():
         <h2 class="sm-h">Opening Week Schedule</h2>
         <ul class="go-list">{go_rows(True)}</ul>
         <div class="happy"><h2 class="h3">Happy Hour</h2><p>{amp(D['happy_hour'])}</p></div>
-        <p>Saturday marks the return of <a href="/events/brunch-vibez/">Brunch Vibez</a>. Tuesday kicks off with <a href="/events/taco-tuesday/">birria and tequila</a>. Hungry midweek? See <a href="/menu/lunch/">lunch</a> and <a href="/menu/dinner/">dinner</a>.</p>
+        <p>Saturday marks the return of <a href="/events/brunch-vibez/">Brunch Vibez</a>. Tuesday kicks off with birria and tequila. Hungry midweek? See <a href="/menu/lunch/">lunch</a> and <a href="/menu/dinner/">dinner</a>.</p>
         {reviewed()}
       </div>
       <div class="go-side reveal">
@@ -1153,9 +1156,9 @@ def faq():
 GUIDES = [
     {"slug": "what-is-birria", "crumb": "What Is Birria?", "title": "What Is Birria? Tacos, Consomé & More | Memoire's",
      "h1": "What Is Birria? A Guide to Birria Tacos &amp; Consomé",
-     "desc": "What is birria? A short guide to the Jalisco braise, its consomé and quesabirria tacos, and where to eat beef birria on Taco Tuesday in North Minneapolis.",
+     "desc": "What is birria? A short guide to the Jalisco braise, its consomé and quesabirria tacos, and the beef birria returning to North Minneapolis in Spring.",
      "img": "beef-birria-tacos", "og": "og-beef-birria-tacos.jpg",
-     "body": """<p class="lead"><strong>Birria</strong> is a Mexican dish of meat slow-braised in a chile-spiced broth, from the state of <a href="https://en.wikipedia.org/wiki/Jalisco" rel="noopener">Jalisco</a>. This guide is for diners curious about birria before ordering it on <a href="/events/taco-tuesday/">Taco Tuesday</a>.</p>
+     "body": """<p class="lead"><strong>Birria</strong> is a Mexican dish of meat slow-braised in a chile-spiced broth, from the state of <a href="https://en.wikipedia.org/wiki/Jalisco" rel="noopener">Jalisco</a>. This guide is for diners curious about birria before ordering it at Memoire’s.</p>
 <h2>Where birria comes from</h2>
 <p>Birria began in Jalisco, where it was traditionally made with goat. Beef is now common, especially in the taco-stand style that spread from Tijuana into the United States.</p>
 <h2>What consomé is</h2>
@@ -1319,6 +1322,8 @@ def site_files():
            "contact": "/contact/", "privacy-policy": "/privacy-policy/", "terms": "/terms/",
            "equal-opportunity-employer": "/equal-opportunity-employer/"}
     lines = ["/index.html / 301"] + [f"/{k}.html {v} 301" for k, v in old.items()]
+    if not TACO:
+        lines += ["/events/taco-tuesday /events/ 302", "/events/taco-tuesday/ /events/ 302"]
     (ROOT / "_redirects").write_text("\n".join(lines) + "\n")
     headers = "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
     if not D["indexable"]:
@@ -1405,7 +1410,7 @@ if __name__ == "__main__":
     for old in ["index.html", "about.html", "menu.html", "events.html", "gallery.html", "event-center.html", "contact.html",
                 "privacy-policy.html", "terms.html", "equal-opportunity-employer.html"]:
         (ROOT / old).unlink(missing_ok=True)
-    home(); about(); menu_hub(); lunch(); dinner(); events_hub(); brunch(); taco(); sunday(); grand_opening()
+    home(); about(); menu_hub(); lunch(); dinner(); events_hub(); brunch(); (taco() if TACO else None); sunday(); grand_opening()
     event_center(); rental(); gallery(); visit(); contact(); faq(); guides(); legal_pages(); sitemap_page(); not_found()
     site_files()
     errs = qa()
