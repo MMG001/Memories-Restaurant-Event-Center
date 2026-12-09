@@ -2,8 +2,8 @@
   "_note": "Single source of truth. Every page renders business facts from this file. Edit here, run python3 tools/build.py, commit.",
   "site_url": "https://memoiresmpls.com",
   "indexable": true,
-  "updated": "2026-11-10",
-  "updated_display": "November 10, 2026",
+  "updated": "2026-12-08",
+  "updated_display": "December 8, 2026",
   "business": {
     "name": "Memoire's Restaurant & Event Center",
     "short_name": "Memoire's",
@@ -29,14 +29,14 @@
     "wikipedia_city": "https://en.wikipedia.org/wiki/Minneapolis"
   },
   "hours": [
-    { "label": "Tuesday", "text": "11AM – 8PM · Taco Tuesday", "days": ["Tuesday"], "opens": "11:00", "closes": "20:00" },
+    { "label": "Tuesday", "text": "Closed until Spring", "days": [], "opens": "", "closes": "" },
     { "label": "Wednesday – Friday", "text": "Lunch 11AM – 3PM · Dinner 3:30PM – 8PM", "days": ["Wednesday", "Thursday", "Friday"], "opens": "11:00", "closes": "20:00" },
     { "label": "Saturday", "text": "11AM – 6PM · Brunch Vibez", "days": ["Saturday"], "opens": "11:00", "closes": "18:00" },
     { "label": "Sunday", "text": "Soulfull Sunday buffet · call for hours", "days": [], "opens": "", "closes": "" }
   ],
-  "happy_hour": "Tuesday – Friday · 11AM – 1PM & 6PM – 8PM",
+  "happy_hour": "Wednesday – Friday · 11AM – 1PM & 6PM – 8PM",
   "weekly_events": [
-    { "dow": "Tues", "title": "Tacos & Tequila", "sub": "$20 rail happy hour flights", "time": "" },
+    { "dow": "Tues", "title": "Closed Tuesdays", "sub": "Back in the Spring", "time": "" },
     { "dow": "Wed", "title": "Live & Local", "sub": "Just Dream", "time": "8PM – 12AM" },
     { "dow": "Thur", "title": "Jeopardy Karaoke", "sub": "", "time": "8PM – 12AM" },
     { "dow": "Fri", "title": "Finally Fridays!", "sub": "Friday night party", "time": "9PM – 1AM" },
@@ -90,7 +90,7 @@
       ]
     },
     "taco": {
-      "when": "Tuesdays · 11AM – 8PM",
+      "when": "Tuesdays · Back in the Spring",
       "items": [
         { "name": "3 Beef Birrias", "price": "14", "desc": "Comes with consomé & limes." },
         { "name": "Birria Quesadilla", "price": "15", "desc": "Comes with consomé & limes." },
