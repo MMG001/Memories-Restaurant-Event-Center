@@ -647,7 +647,7 @@ def menu_hub():
               "hasMenuSection": [{"@type": "MenuSection", "name": "Lunch", "url": SITE + "/menu/lunch/"},
                                  {"@type": "MenuSection", "name": "Dinner", "url": SITE + "/menu/dinner/"}]}]
     page("/menu/", title="Menu: Soul Food Lunch & Dinner, Minneapolis | Memoire's",
-         desc="See the Memoire's menu in North Minneapolis: a $17.99 lunch special, steak and soul food dinner, Saturday Brunch Vibez and a Sunday soul food buffet.",
+         desc="See the Memoire's menu in North Minneapolis: a $17.99 lunch special, steak and soul food dinner, Saturday Brunch Vibez and the Sunday soul food buffet.",
          h1="Menu at Memoire’s Soul Food Restaurant in Minneapolis", crumbs=[("Home", "/"), ("Menu", "/menu/")],
          ptype="CollectionPage", body=body, banner_img="steak-fillet-plate", og="og-steak-fillet-plate.jpg",
          og_alt="Steak fillet plate", extra_nodes=nodes,
@@ -1156,7 +1156,7 @@ def faq():
 GUIDES = [
     {"slug": "what-is-birria", "crumb": "What Is Birria?", "title": "What Is Birria? Tacos, Consomé & More | Memoire's",
      "h1": "What Is Birria? A Guide to Birria Tacos &amp; Consomé",
-     "desc": "What is birria? A short guide to the Jalisco braise, its consomé and quesabirria tacos, and the beef birria returning to North Minneapolis in Spring.",
+     "desc": "What is birria? A short guide to the Jalisco braise, its consomé and quesabirria tacos, and the beef birria returning to North Minneapolis in the Spring.",
      "img": "beef-birria-tacos", "og": "og-beef-birria-tacos.jpg",
      "body": """<p class="lead"><strong>Birria</strong> is a Mexican dish of meat slow-braised in a chile-spiced broth, from the state of <a href="https://en.wikipedia.org/wiki/Jalisco" rel="noopener">Jalisco</a>. This guide is for diners curious about birria before ordering it at Memoire’s.</p>
 <h2>Where birria comes from</h2>
